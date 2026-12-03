@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobHub – Find Your Next Job</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Job<span>Hub</span></a>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-view="all">Browse Jobs</button>
+        <button class="nav-btn" data-view="saved">Saved (<span id="savedCount">0</span>)</button>
+        <button class="nav-btn" data-view="applied">Applied (<span id="appliedCount">0</span>)</button>
+        <button class="btn btn-primary" id="postJobBtn">Post a Job</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Find the job that fits your life</h1>
+      <p>Search thousands of opportunities from top companies.</p>
+      <form class="search-bar" id="searchForm">
+        <input type="text" id="keyword" placeholder="Job title, skill or company" />
+        <input type="text" id="location" placeholder="City or Remote" />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="container layout">
+    <aside class="filters">
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <h4>Job Type</h4>
+        <div id="typeFilters"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Category</h4>
+        <select id="categoryFilter"><option value="">All categories</option></select>
+      </div>
+      <div class="filter-group">
+        <h4>Experience</h4>
+        <select id="experienceFilter">
+          <option value="">Any</option>
+          <option value="Entry">Entry</option>
+          <option value="Mid">Mid</option>
+          <option value="Senior">Senior</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <h4>Min Salary (LPA): <span id="salaryValue">0</span></h4>
+        <input type="range" id="salaryFilter" min="0" max="50" step="1" value="0" />
+      </div>
+      <button class="btn btn-outline full" id="clearFilters">Clear Filters</button>
+    </aside>
+
+    <section class="results">
+      <div class="results-header">
+        <h2 id="resultsTitle">All Jobs</h2>
+        <div class="results-meta">
+          <span id="resultsCount"></span>
+          <select id="sortBy">
+            <option value="newest">Newest</option>
+            <option value="salaryHigh">Salary: High to Low</option>
+            <option value="salaryLow">Salary: Low to High</option>
+          </select>
+        </div>
+      </div>
+      <div id="jobList" class="job-list"></div>
+    </section>
+  </main>
+
+  <!-- Job details modal -->
+  <div class="modal" id="detailModal">
+    <div class="modal-content">
+      <button class="close" data-close>&times;</button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Apply modal -->
+  <div class="modal" id="applyModal">
+    <div class="modal-content">
+      <button class="close" data-close>&times;</button>
+      <h2>Apply for <span id="applyJobTitle"></span></h2>
+      <form id="applyForm" novalidate>
+        <label>Full Name<input type="text" name="name" required /></label>
+        <label>Email<input type="email" name="email" required /></label>
+        <label>Phone<input type="tel" name="phone" pattern="[0-9+\- ]{7,15}" required /></label>
+        <label>Resume link (URL)<input type="url" name="resume" placeholder="https://..." required /></label>
+        <label>Cover Letter<textarea name="cover" rows="4"></textarea></label>
+        <p class="form-error" id="applyError"></p>
+        <button type="submit" class="btn btn-primary full">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Post job modal -->
+  <div class="modal" id="postModal">
+    <div class="modal-content">
+      <button class="close" data-close>&times;</button>
+      <h2>Post a Job</h2>
+      <form id="postForm" novalidate>
+        <label>Job Title<input type="text" name="title" required /></label>
+        <label>Company<input type="text" name="company" required /></label>
+        <label>Location<input type="text" name="location" required /></label>
+        <div class="row">
+          <label>Type
+            <select name="type" required>
+              <option>Full-time</option><option>Part-time</option>
+              <option>Remote</option><option>Internship</option><option>Contract</option>
+            </select>
+          </label>
+          <label>Experience
+            <select name="experience"><option>Entry</option><option>Mid</option><option>Senior</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Category<input type="text" name="category" required /></label>
+          <label>Salary (LPA)<input type="number" name="salary" min="0" required /></label>
+        </div>
+        <label>Skills (comma separated)<input type="text" name="skills" /></label>
+        <label>Description<textarea name="description" rows="4" required></textarea></label>
+        <p class="form-error" id="postError"></p>
+        <button type="submit" class="btn btn-primary full">Publish Job</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> JobHub. Built with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
